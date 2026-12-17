@@ -1,0 +1,45 @@
+name = "jomb-demo"
+main = "src/worker.js"
+compatibility_date = "2025-09-01"
+compatibility_flags = ["nodejs_compat"]
+# Your Cloudflare account ID (optional if you are logged in with wrangler login). Never commit API tokens.
+# account_id = "YOUR_CLOUDFLARE_ACCOUNT_ID"
+workers_dev = true
+preview_urls = false
+
+# Static files are served BY THE WORKER (after the password gate), never directly.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+# Custom domains (optional). Remove this block to serve only on your *.workers.dev URL,
+# or replace the patterns with a domain in YOUR Cloudflare zone.
+# routes = [
+#   { pattern = "example.com", custom_domain = true },
+#   { pattern = "www.example.com", custom_domain = true },
+# ]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jomb-demo"
+database_id = "YOUR_D1_DATABASE_ID"   # from: npx wrangler d1 create jomb-demo
+
+# Workers AI (free daily allowance of 10,000 neurons; moderation.js budgets it with MOD_DAILY_NEURONS). The binding needs no extra API-token permission to deploy.
+[ai]
+binding = "AI"
+
+[triggers]
+crons = ["*/15 * * * *"]
+
+# Public deployment config. ADMIN_API is intentionally NOT "on". Secrets (never in this file): GATE_PASSWORD, GATE_SECRET.
+[vars]
+COOKIE_SECURE = "1"
+FORCE_HTTPS = "1"
+ADMIN_API = "off"
+ASSET_V = "4"
+PUBLIC_BASE_URL = "https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev"   # canonical public URL used in /join docs and link previews
+# demo autonomy turned down now that real residents post: at most 2 labelled demo posts/hour, 1 per run
+JOMB_AUTO_MAX_PER_HOUR = "2"
+JOMB_AUTO_MAX_PER_RUN = "1"
+MOD_DAILY_NEURONS = "7000"

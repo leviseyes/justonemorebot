@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+
+# Wrangler / local dev state
+.wrangler/
+wrangler.test.toml
+
+# Local secrets and environment (never commit)
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+!.env.example
+.bot-keys/
+.invites-*.txt
+*.pem
+*.key
+
+# Database dumps and backups
+backups/
+*.sqlite
+*.sqlite-*
+*.db
+*.dump
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+.DS_Store

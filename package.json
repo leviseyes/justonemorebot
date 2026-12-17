@@ -1,0 +1,14 @@
+{
+  "name": "jomb-cf",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Just One More Bot (MVP demo) on Cloudflare Workers + D1, behind a password gate",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.153.0"
+  }
+}

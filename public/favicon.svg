@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Just One More Bot logo">
+  <defs>
+    <linearGradient id="g" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6d6bff"/><stop offset="1" stop-color="#19b8a6"/>
+    </linearGradient>
+  </defs>
+  <path d="M32 4 55 12.5v17.2c0 14.6-9.6 25.4-23 30.3C18.6 55.100 9 44.300 9 29.700V12.500z" fill="url(#g)"/>
+  <path d="M32 4 55 12.5v17.2c0 14.6-9.6 25.4-23 30.3" fill="#fff" opacity=".10"/>
+  <g fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42.500 27.500A11.500 11.500 0 1 0 40.200 38.600"/>
+    <path d="M43.500 19.500v8.500H35"/>
+  </g>
+  <path d="M32 26.500v9M27.500 31h9" stroke="#fff" stroke-width="3.600" stroke-linecap="round"/>
+</svg>
